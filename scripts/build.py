@@ -22,6 +22,10 @@ def asset_version(rel: str) -> str:
     return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:10]
 
 
+from design_tokens import generate as generate_design_tokens
+
+FONTS = generate_design_tokens(ROOT)
+TOKENS_V = asset_version("assets/css/tokens.css")
 CSS_V = asset_version("assets/css/site.css")
 JS_V = asset_version("assets/js/site.js")
 
@@ -39,13 +43,6 @@ SITE = {
     "portrait": "/assets/img/portrait.jpg",
 }
 
-FONTS = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">'
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
-    'family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&'
-    'family=JetBrains+Mono:wght@400;500&display=swap">'
-)
 
 # --------------------------------------------------------------------------
 # Analytics — PostHog (product analytics + session replay), Microsoft Clarity
@@ -657,6 +654,7 @@ def head(title: str, desc: str, root: str) -> str:
     <link rel="apple-touch-icon" href="{root}assets/icons/apple-touch-icon.png">
     {FONTS}
     {analytics()}
+    <link rel="stylesheet" href="{root}assets/css/tokens.css?v={TOKENS_V}">
     <link rel="stylesheet" href="{root}assets/css/site.css?v={CSS_V}">
     <script src="{root}assets/js/site.js?v={JS_V}" defer></script>
     </head>
