@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "release": "2.0.0-alpha.1",
+  "figmaFileKey": "um5r0GH92EMRBYVTrnm0H0",
+  "canonical": {
+    "--bg": [
+      "color.background.default",
+      "color.palette.neutral.950"
+    ],
+    "--bg-elev": [
+      "color.surface.base",
+      "color.palette.neutral.925"
+    ],
+    "--panel": [
+      "color.surface.raised",
+      "color.palette.neutral.900"
+    ],
+    "--panel-2": [
+      "color.surface.raised.strong",
+      "color.palette.neutral.850"
+    ],
+    "--line": [
+      "color.border.subtle",
+      "color.palette.white.alpha.08"
+    ],
+    "--line-strong": [
+      "color.border.strong",
+      "color.palette.white.alpha.14"
+    ],
+    "--fg": [
+      "color.text.primary",
+      "color.palette.neutral.50"
+    ],
+    "--fg-2": [
+      "color.text.secondary",
+      "color.palette.neutral.300"
+    ],
+    "--fg-3": [
+      "color.text.tertiary",
+      "color.palette.neutral.500"
+    ],
+    "--accent": [
+      "color.text.brand",
+      "color.palette.indigo.400"
+    ],
+    "--accent-2": [
+      "color.text.brand.strong",
+      "color.palette.violet.300"
+    ],
+    "--accent-ink": [
+      "color.text.on-brand",
+      "color.palette.indigo.950"
+    ],
+    "--good": [
+      "color.icon.success",
+      "color.palette.green.400"
+    ],
+    "--warm": [
+      "color.decorative.warm",
+      "color.palette.orange.400"
+    ],
+    "--font-display": [
+      "typography.font-family.display"
+    ],
+    "--font-body": [
+      "typography.font-family.body"
+    ],
+    "--font-mono": [
+      "typography.font-family.code"
+    ],
+    "--step--1": [
+      "typography.font-size.body.small"
+    ],
+    "--step-0": [
+      "typography.font-size.body.medium"
+    ],
+    "--step-1": [
+      "typography.font-size.body.large"
+    ],
+    "--step-2": [
+      "typography.font-size.heading.small"
+    ],
+    "--step-3": [
+      "typography.font-size.heading.medium"
+    ],
+    "--step-4": [
+      "typography.font-size.heading.large"
+    ],
+    "--step-5": [
+      "typography.font-size.display.large"
+    ],
+    "--gutter": [
+      "layout.gutter.inline-start"
+    ],
+    "--gutter-r": [
+      "layout.gutter.inline-end"
+    ],
+    "--maxw": [
+      "layout.container.max-width"
+    ],
+    "--r-sm": [
+      "radius.small"
+    ],
+    "--r-md": [
+      "radius.medium"
+    ],
+    "--r-lg": [
+      "radius.large"
+    ],
+    "--ease": [
+      "motion.easing.standard"
+    ],
+    "--button-bg": [
+      "button.secondary.background.default",
+      "color.background.neutral.subtle"
+    ],
+    "--button-hover-bg": [
+      "button.secondary.background.hovered",
+      "color.background.neutral.subtle.hovered"
+    ],
+    "--button-hover-border": [
+      "button.secondary.border.hovered",
+      "color.border.neutral.hovered"
+    ],
+    "--button-primary-bg": [
+      "button.primary.background.default",
+      "color.background.inverse"
+    ],
+    "--button-primary-ink": [
+      "button.primary.text.default",
+      "color.text.inverse"
+    ],
+    "--button-primary-hover-bg": [
+      "button.primary.background.hovered",
+      "color.background.inverse.hovered"
+    ],
+    "--button-primary-shadow": [
+      "button.primary.elevation.default"
+    ],
+    "--button-height": [
+      "button.size.medium.height"
+    ],
+    "--button-radius": [
+      "button.radius.default"
+    ],
+    "--button-padding-x": [
+      "button.size.medium.padding.inline"
+    ],
+    "--button-gap": [
+      "button.size.medium.gap"
+    ],
+    "--button-font-size": [
+      "button.typography.font-size"
+    ],
+    "--button-font-weight": [
+      "button.typography.font-weight"
+    ],
+    "--button-letter-spacing": [
+      "button.typography.letter-spacing"
+    ]
+  },
+  "additionalSemantic": {
+    "color.background.neutral.subtle": "color.palette.white.alpha.04",
+    "color.background.neutral.subtle.hovered": "color.palette.white.alpha.08",
+    "color.border.neutral.hovered": "color.palette.white.alpha.22",
+    "color.background.inverse": "color.text.primary",
+    "color.text.inverse": "color.palette.neutral.945",
+    "color.background.inverse.hovered": "color.palette.neutral.0",
+    "color.border.focused": "color.palette.indigo.400",
+    "color.icon.brand": "color.palette.indigo.400",
+    "color.icon.primary": "color.text.primary",
+    "color.icon.secondary": "color.text.secondary",
+    "color.text.link": "color.palette.indigo.400",
+    "color.text.success": "color.palette.green.400",
+    "color.text.danger": "color.palette.red.400",
+    "color.text.warning": "color.palette.yellow.400",
+    "color.text.information": "color.palette.blue.400"
+  },
+  "notes": "Canonical dot paths; existing legacy keys preserved through compatibility bridge. A/B are draft experiments; no production release."
+}
