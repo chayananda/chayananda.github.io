@@ -17,3 +17,5 @@ No GitHub PAT, Figma token, or server is needed. This is an export bridge, not u
 Mapped variables use descriptions of the form CSS key | format | CSS baseline. Keep the key and format intact. Color aliases within the collection export as CSS var() references. Numeric dimensions use px; the fixed body type scale uses rem with a 16px conversion. Responsive values and shadows are strings. Font variables contain the primary font family only; original fallback stacks and Google Fonts weights are retained from the embedded baseline. Review font loading manually for new fonts. The embedded baseline is the initial site version; this export intentionally controls only the mapped theme configuration. Independently hosted Play projects and un-tokenized CSS are not affected.
 
 A and B are initially identical. To restore the original version, use Git history; A can itself be edited. The Figma document is not yet published as a team library.
+
+CDS 2.0 alpha: the exporter supports cross-collection color aliases and retains the original compatibility JSON. It does not yet export the entire typed DTCG catalog; the canonical CSS mapping is generated from the contract.

@@ -23,7 +23,17 @@ def generate(root: Path) -> str:
             raise ValueError(f"Invalid Google Fonts list: {name}")
     active = config["activeTheme"]
     theme = config["themes"][active]
-    body = "\n".join(f"  {key}: {value};" for key, value in theme["tokens"].items())
+    contract = json.loads((root / "design-system/cds-v2/token-contract.json").read_text(encoding="utf-8"))["canonical"]
+    if set(contract) != set(REQUIRED):
+        raise ValueError("CDS canonical mapping must cover every legacy key")
+    canonical = {key: "--cds-" + value[0].replace(".", "-") for key, value in contract.items()}
+    if len(set(canonical.values())) != len(canonical):
+        raise ValueError("Duplicate canonical CSS name")
+    def canonicalize(value):
+        return re.sub(r"var\((--[\w-]+)\)", lambda m: "var(" + canonical.get(m[1], m[1]) + ")", value)
+    declarations = [f"  {canonical[key]}: {canonicalize(value)};" for key, value in theme["tokens"].items()]
+    declarations += [f"  {key}: var({canonical[key]});" for key in theme["tokens"]]
+    body = "\n".join(declarations)
     output = f"/* Generated from design-system/tokens.json; do not edit. */\n:root {{\n{body}\n  color-scheme: {theme['colorScheme']};\n}}\n"
     (root / "assets/css/tokens.css").write_text(output, encoding="utf-8")
     fonts = theme["googleFonts"]

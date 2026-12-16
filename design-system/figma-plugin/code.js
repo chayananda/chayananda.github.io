@@ -11,7 +11,20 @@ async function exportTokens(active) {
   const c=collections.find(x=>x.name==='Portfolio / Theme');
   if(!c)throw Error('Missing Portfolio / Theme collection');
   const variables=(await figma.variables.getLocalVariablesAsync()).filter(x=>x.variableCollectionId===c.id);
-  const index=new Map(variables.map(v=>[v.id,v]));
+  const all=await figma.variables.getLocalVariablesAsync();
+  const index=new Map(all.map(v=>[v.id,v]));
+  const collectionIndex=new Map(collections.map(x=>[x.id,x]));
+  function resolveColor(variable, modeName, seen=new Set()) {
+    if(seen.has(variable.id))throw Error('Circular variable alias: '+variable.name);
+    const owner=collectionIndex.get(variable.variableCollectionId);
+    if(!owner)throw Error('Unknown collection: '+variable.name);
+    const m=owner.modes.find(x=>x.name===modeName)||owner.modes.find(x=>x.modeId===owner.defaultModeId);
+    if(!m)throw Error('No mode: '+variable.name);
+    const value=variable.valuesByMode[m.modeId];
+    if(value && value.type==='VARIABLE_ALIAS'){const next=index.get(value.id);if(!next)throw Error('Missing alias: '+variable.name);return resolveColor(next,modeName,new Set([...seen,variable.id]));}
+    if(!value||typeof value.r!=='number')throw Error('Invalid color: '+variable.name);
+    return value;
+  }
   const result=JSON.parse(JSON.stringify(BASE));
   if(!['A','B'].includes(active))throw Error('Select A or B');
   result.activeTheme=active;
@@ -30,8 +43,9 @@ async function exportTokens(active) {
         const ref=index.get(val.id);
         if(!ref)throw Error('External alias is unsupported: '+key);
         const refKey=ref.description.split(' | ')[0];
-        if(!(refKey in target.tokens))throw Error('Unmapped alias '+refKey);
-        out='var('+refKey+')';
+        if(refKey in target.tokens)out='var('+refKey+')';
+        else if(format==='color')out=cssColor(resolveColor(ref,m.name));
+        else throw Error('Unmapped alias '+refKey);
       }else if(format==='color')out=cssColor(val);
       else if(format==='px')out=String(val)+'px';
       else if(format==='rem')out=String(val/16)+'rem';

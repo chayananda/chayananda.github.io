@@ -1291,23 +1291,27 @@
       },
       "neutral": {
         "subtle": {
-          "$type": "color",
-          "$value": "{color.palette.white.alpha.04}",
-          "$description": "Semantic role; use only for its intended purpose.",
           "hovered": {
             "$type": "color",
             "$value": "{color.palette.white.alpha.08}",
+            "$description": "Semantic role; use only for its intended purpose."
+          },
+          "$root": {
+            "$type": "color",
+            "$value": "{color.palette.white.alpha.04}",
             "$description": "Semantic role; use only for its intended purpose."
           }
         }
       },
       "inverse": {
-        "$type": "color",
-        "$value": "{color.text.primary}",
-        "$description": "Semantic role; use only for its intended purpose.",
         "hovered": {
           "$type": "color",
           "$value": "{color.palette.neutral.0}",
+          "$description": "Semantic role; use only for its intended purpose."
+        },
+        "$root": {
+          "$type": "color",
+          "$value": "{color.text.primary}",
           "$description": "Semantic role; use only for its intended purpose."
         }
       }
@@ -1319,13 +1323,15 @@
         "$description": "Legacy compatibility: --bg-elev"
       },
       "raised": {
-        "$type": "color",
-        "$value": "{color.palette.neutral.900}",
-        "$description": "Legacy compatibility: --panel",
         "strong": {
           "$type": "color",
           "$value": "{color.palette.neutral.850}",
           "$description": "Legacy compatibility: --panel-2"
+        },
+        "$root": {
+          "$type": "color",
+          "$value": "{color.palette.neutral.900}",
+          "$description": "Legacy compatibility: --panel"
         }
       }
     },
@@ -1370,13 +1376,15 @@
         "$description": "Legacy compatibility: --fg-3"
       },
       "brand": {
-        "$type": "color",
-        "$value": "{color.palette.indigo.400}",
-        "$description": "Legacy compatibility: --accent",
         "strong": {
           "$type": "color",
           "$value": "{color.palette.violet.300}",
           "$description": "Legacy compatibility: --accent-2"
+        },
+        "$root": {
+          "$type": "color",
+          "$value": "{color.palette.indigo.400}",
+          "$description": "Legacy compatibility: --accent"
         }
       },
       "on-brand": {
@@ -1450,7 +1458,7 @@
       "background": {
         "default": {
           "$type": "color",
-          "$value": "{color.background.neutral.subtle}",
+          "$value": "{color.background.neutral.subtle.$root}",
           "$description": "Legacy compatibility: --button-bg"
         },
         "hovered": {
@@ -1471,7 +1479,7 @@
       "background": {
         "default": {
           "$type": "color",
-          "$value": "{color.background.inverse}",
+          "$value": "{color.background.inverse.$root}",
           "$description": "Legacy compatibility: --button-primary-bg"
         },
         "hovered": {
